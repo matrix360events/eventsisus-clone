@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* eventsisus design tokens
+   ink: deep indigo used for type and the night stage
+   paper: cool lilac white, never cream
+   marigold + rani pink: the two festival colours, used sparingly */
+:root {
+  --ink: #17123b;
+  --night: #1d1550;
+  --night-2: #2a1f6b;
+  --paper: #f7f6fb;
+  --card: #ffffff;
+  --mist: #e6e3f1;
+  --muted: #5d5880;
+  --marigold: #f3a712;
+  --marigold-soft: #fff1d1;
+  --rani: #c81d65;
+  --rani-soft: #fbe3ee;
+  --leaf: #23734f;
+  --leaf-soft: #ddf2e7;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-mist: var(--mist);
+  --color-muted: var(--muted);
+  --color-marigold: var(--marigold);
+  --color-marigold-soft: var(--marigold-soft);
+  --color-rani: var(--rani);
+  --color-rani-soft: var(--rani-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "wdth" 85;
+  letter-spacing: -0.02em;
+}
+.display-xl {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.prose-ev p {
+  margin: 0 0 1em;
+  line-height: 1.7;
+}
+.prose-ev h2 {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 1.8em 0 0.5em;
+  letter-spacing: -0.02em;
+}
+.prose-ev ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin-bottom: 1em;
+}
+.prose-ev li {
+  margin: 0.3em 0;
+  line-height: 1.6;
+}
+
+/* the cue line: a stage-light beam used as the one recurring motif */
+.cue-line {
+  position: relative;
+}
+.cue-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--marigold), var(--rani));
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: rotate(-14deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: rotate(-9deg);
+  }
+}
+.beam {
+  animation: beam 9s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+@layer components {
+  .input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--mist);
+    background: var(--card);
+    padding: 0.65rem 0.85rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .input:focus {
+    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+}
